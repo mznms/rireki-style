@@ -1,6 +1,7 @@
 #
 # Copyright (c) 2004, 2006, 2020
 # Tama Communications Corporation. All rights reserved.
+# Copyright (c) 2026 Masanari Mizuno
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions
@@ -26,6 +27,8 @@
 TARGET = rireki.pdf
 LATEX = uplatex
 #LATEX = lualatex
+PAPERSIZE = a4
+#PAPERSIZE = jisb5
 
 all: $(TARGET)
 
@@ -34,7 +37,7 @@ ifeq ($(LATEX),lualatex)
 	$(LATEX) rireki
 else
 	$(LATEX) rireki
-	dvipdfmx -p jisb5 rireki.dvi
+	dvipdfmx -p $(PAPERSIZE) rireki.dvi
 endif
 view: $(TARGET)
 	open $(TARGET)
