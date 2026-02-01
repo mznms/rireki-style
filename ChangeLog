@@ -2,6 +2,7 @@
   Copyright (c) 1996, 1998, 1999, 2000, 2003, 2004, 2006, 2009,
 	2013, 2014, 2016, 2019, 2020, 2023
   Tama Communications Corporation. All rights reserved.
+  Copyright (c) 2026 Masanari Mizuno
  
   Redistribution and use in source and binary forms, with or without
   modification, are permitted provided that the following conditions
@@ -25,6 +26,22 @@
   SUCH DAMAGE.
  
                 ----------------------------------
+
+履歴書スタイルファイル履歴		fork by mznms
+
+Version 2026-02-02
+
+  - A4/B5の切り替えスイッチを追加
+    - rireki.tex
+      - \newif\ifAfour / \Afourtrue を追加
+      - \documentclass の用紙サイズ（a4j / b5j）を \ifAfour で分岐
+    - rireki.sty
+      - \typeout、\width / \height、リストパラメータ（行の高さ 8.0 / 7.68421 など）を \ifAfour で分岐
+      - \枠の幅 / \名前欄の幅 / \住所欄の幅 を \ifAfour で分岐
+      - \writepages マクロ本体を \ifAfour ... \else ... \fi で A4版とB5版（オリジナルそのまま）の2定義に分離
+    - Makefile
+      - PAPERSIZE = a4（#PAPERSIZE = jisb5 でコメント切り替え）を追加
+      - dvipdfmx -p $(PAPERSIZE) で用紙サイズを反映
 
 履歴書スタイルファイル履歴		有限会社多摩通信社
 
